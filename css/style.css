@@ -1,0 +1,479 @@
+/* ==========================================================================
+   Hoki whakamuri kia anga whakamua
+   1. Letras   2. Tamanhos e cores   3. Base   4. Topo
+   5. Generator (palavras · caminho · excerto · máscara · linha)
+   6. About    7. Telemóvel e tablet
+   ========================================================================== */
+
+
+/* ---------- 1. Letras ---------- */
+
+@font-face {
+  font-family: "PicNic";
+  src: url("../fonts/PicNic.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Labrada";
+  src: url("../fonts/Labrada-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Labrada";
+  src: url("../fonts/Labrada-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* ---------- 2. Tamanhos e cores ----------
+   Tudo parte do desenho de 1920 px e encolhe com a largura do ecrã.
+   --scale muda o tamanho de tudo de uma vez (1 = igual ao desenho; 0.85 = 15% mais pequeno).
+   Cada tamanho é "max(mínimo, calc(valor no desenho * var(--px)))". */
+
+:root {
+  --scale: 0.85;
+  --px: calc(var(--scale) * 100vw / 1920);
+
+  --orange: #CB4C2F;
+  --grey: #7F7F7F;
+  --light-grey: #B3B3B3;
+
+  /* letra */
+  --title: max(24px, calc(44 * var(--px)));
+  --about: max(18px, calc(30 * var(--px)));
+  --text: max(15px, calc(24 * var(--px)));
+  --small: max(14px, calc(19 * var(--px)));
+  --label: max(10px, calc(14 * var(--px)));
+  --tiny: max(9px, calc(12 * var(--px)));
+  --who: max(8px, calc(10 * var(--px)));
+
+  /* espaços */
+  --side: 3.4vw;                                    /* margens laterais */
+  --top: calc(52 * var(--px));                      /* por cima do título */
+  --gap: calc(140 * var(--px));                     /* entre o título e o conteúdo */
+
+  /* máscaras: todas à altura da cruz.svg */
+  --mask: max(140px, calc(311 * 1.1 * var(--px)));
+}
+
+
+/* ---------- 3. Base ---------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* o Generator e o About ocupam o resto do ecrã por baixo do topo */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #fff;
+  color: #000;
+  font-family: "Labrada", Georgia, serif;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ---------- 4. Topo: título (leva ao início) e about ---------- */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: var(--top) var(--side) 0 calc(var(--side) - 0.2vw);
+}
+
+h1 {
+  font-family: "PicNic", Georgia, serif;
+  font-weight: normal;
+  font-size: var(--title);
+  line-height: 1.15;
+  white-space: nowrap; /* sempre numa só linha */
+}
+
+.home-link,
+.about-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.about-link {
+  margin-top: 0.4em;
+  font-family: "PicNic", Georgia, serif;
+  font-size: var(--about);
+}
+
+.about-link:hover,
+.about-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+
+/* ---------- 5. Generator ----------
+   4 colunas com as larguras do desenho: palavras · caminho · (espaço da linha) · excerto.
+   2 linhas: as colunas 1 e 2 ocupam as duas; na coluna da direita o excerto fica em cima
+   e a máscara no meio do espaço que sobra por baixo. */
+
+.gen {
+  position: relative;
+  display: grid;
+  grid-template-columns: 297fr 558fr 348fr 567fr;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  flex: 1;
+  padding: var(--gap) var(--side) calc(80 * var(--px)) calc(var(--side) + 0.8vw);
+}
+
+/* palavras: sublinhado ao passar por cima (coluna 1 e "continuar") */
+.words button:hover,
+.continue button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+
+/* coluna 1: as palavras */
+
+.word-list {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: var(--small);
+}
+
+.choose {
+  margin-bottom: 1.2em;
+  font-style: italic;
+  color: var(--grey);
+}
+
+.words {
+  line-height: 1.2;
+}
+
+.words li + li {
+  margin-top: 0.68em;
+}
+
+/* já escolhidas: no topo, laranja, itálico, para dentro */
+.words .chosen button {
+  padding-left: 1.5em;
+  color: var(--orange);
+  font-style: italic;
+}
+
+/* não servem para continuar a partir da última frase: acinzentadas */
+.words .dim button {
+  color: var(--light-grey);
+  transition: color 0.3s;
+}
+
+.words .dim button:hover {
+  color: #000;
+}
+
+
+/* coluna 2: o caminho */
+
+.path {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: var(--text);
+  line-height: 1.25;
+}
+
+.steps li + li {
+  margin-top: 1.8em;
+}
+
+.sentence {
+  display: block;
+  width: 100%;
+  animation: appear 0.5s ease-out;
+}
+
+.sentence:hover .quote {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.who {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--who);
+  color: var(--grey);
+}
+
+/* as palavras da voz da última frase, por cima de "Next Sentence" */
+.continue {
+  margin-top: 2.5em;
+}
+
+.continue .label {
+  margin-bottom: 0.5em;
+  font-size: var(--label);
+  font-style: italic;
+  color: var(--grey);
+}
+
+.continue ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.2em;
+  font-size: var(--small);
+}
+
+.continue button {
+  color: var(--orange);
+}
+
+/* Next Sentence · End Path (ou Copy Path · Start Again) */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.5em;
+  margin-top: 2.5em;
+}
+
+.continue:not([hidden]) + .actions {
+  margin-top: 1.2em;
+}
+
+.actions button {
+  font-style: italic;
+}
+
+.actions button:hover {
+  color: var(--orange);
+}
+
+
+/* coluna da direita, em cima: o excerto completo (ou as referências no fim) */
+
+.excerpt {
+  grid-column: 4;
+  grid-row: 1;
+  min-height: 12.5em; /* a altura do excerto mais comprido, para a máscara não saltar */
+  font-size: var(--text);
+  line-height: 1.25;
+  animation: appear 0.5s ease-out;
+}
+
+.excerpt mark {
+  background: none;
+  color: var(--orange);
+  font-style: italic;
+}
+
+.excerpt .ref {
+  display: block;
+  margin-top: 0.6em;
+  font-size: var(--tiny);
+  color: var(--grey);
+}
+
+.excerpt h2 {
+  margin-bottom: 0.75em;
+  font-weight: normal;
+  font-style: italic;
+  font-size: var(--text);
+  color: var(--orange);
+}
+
+.refs {
+  font-size: var(--tiny);
+  line-height: 1.35;
+}
+
+.refs li {
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+}
+
+.refs li + li {
+  margin-top: 0.9em;
+}
+
+
+/* coluna da direita, em baixo: a máscara do subcapítulo (no fim, as de todo o caminho) */
+
+.masks {
+  grid-column: 4;
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: calc(30 * var(--px));
+  margin-top: calc(60 * var(--px));
+}
+
+.masks img {
+  display: block;
+  height: var(--mask); /* todas à mesma altura */
+  width: auto;
+  animation: appear 0.5s ease-out;
+}
+
+
+/* a linha laranja que liga a frase escolhida ao excerto (desenhada em js/main.js) */
+
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.line path {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: max(5px, calc(12 * var(--px)));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ---------- 6. About: texto à esquerda, créditos em baixo à direita ---------- */
+
+.info {
+  display: grid;
+  grid-template-columns: minmax(0, 760fr) minmax(24px, 290fr) auto;
+  align-items: end;
+  gap: 0 24px;
+  flex: 1;
+  padding: calc(60 * var(--px)) var(--side) calc(44 * var(--px)) calc(var(--side) - 0.2vw);
+  font-size: var(--text);
+  line-height: 1.25;
+}
+
+.about-text {
+  grid-column: 1;
+}
+
+/* 2 colunas de pares, pela ordem do desenho; a da direita em itálico */
+.credits {
+  grid-column: 3;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1.6em 2.5em;
+}
+
+.credits div:first-child {
+  grid-column: 2;
+}
+
+.credits dt {
+  font-style: italic;
+  font-size: var(--label);
+  line-height: 1.2;
+}
+
+.credits div:nth-child(odd) dd {
+  font-style: italic;
+}
+
+
+/* ---------- 7. Telemóvel e tablet: tudo numa coluna, sem linha ---------- */
+
+@media (max-width: 900px) {
+  :root {
+    --title: min(24px, 4.2vw); /* encolhe para caber numa linha */
+    --about: 16px;
+    --text: 17px;
+    --small: 16px;
+    --label: 12px;
+    --tiny: 12px;
+    --who: 11px;
+    --side: 24px;
+    --top: 28px;
+    --gap: 40px;
+    --mask: 140px;
+  }
+
+  .gen,
+  .info {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    align-items: start;
+    padding: var(--gap) var(--side) 64px;
+  }
+
+  .gen { gap: 40px; }
+  .info { gap: 48px; }
+
+  .word-list, .path, .excerpt, .masks, .credits {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .words li + li { margin-top: 0; }
+  .words .chosen button { padding-left: 0; }
+
+  .excerpt {
+    min-height: 0;
+    padding-top: 24px;
+    border-top: 2px solid var(--orange);
+  }
+
+  .masks { margin-top: 0; }
+  .line { display: none; }
+
+  .credits {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .credits div:first-child { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sentence, .excerpt, .masks img { animation: none; }
+}

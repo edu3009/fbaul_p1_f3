@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoki whakamuri kia anga whakamua</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1><a class="home-link" href="index.html">Hoki whakamuri kia anga whakamua</a></h1>
+    <a class="about-link" id="about-link" href="#about">about</a>
+  </header>
+
+  <!-- Generator: palavras · caminho · excerto e máscara (preenchido por js/main.js) -->
+  <main class="gen" id="generator">
+    <div class="word-list">
+      <p class="choose">Choose a word</p>
+      <ul class="words" id="words" aria-label="Words"></ul>
+    </div>
+
+    <div class="path">
+      <ol class="steps" id="steps" aria-live="polite"></ol>
+      <div class="continue" id="continue" hidden></div>
+      <div class="actions" id="actions" hidden></div>
+    </div>
+
+    <div class="excerpt" id="excerpt" hidden></div>
+
+    <div class="masks" id="masks" aria-hidden="true"></div>
+
+    <!-- a linha laranja entre a frase e o excerto -->
+    <svg class="line" id="line" aria-hidden="true"><path d=""></path></svg>
+  </main>
+
+  <!-- About: texto e créditos -->
+  <section class="info" id="about" hidden>
+    <div class="about-text">
+      <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
+      <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.</p>
+      <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
+    </div>
+
+    <!-- os pares estão pela ordem do desenho (a coluna da direita fica em itálico) -->
+    <dl class="credits">
+      <div><dt>Developed in</dt><dd>Project I, 2026–2027</dd></div>
+      <div><dt>Made by</dt><dd>Maria Furtado &amp; Eduardo Araújo</dd></div>
+      <div><dt>Within the</dt><dd>Master in Communication Design</dd></div>
+      <div><dt>Supervised by</dt><dd>Luísa Ribas<br>Eva Gonçalves<br>Sara Orsi</dd></div>
+      <div><dt>At the</dt><dd>Faculty of Fine Arts<br>University of Lisbon</dd></div>
+    </dl>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
